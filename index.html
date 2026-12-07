@@ -176,10 +176,14 @@ h2{font-size:19px;margin:0 0 8px}
 .tHost.pop{animation:pop .4s ease-out}
 .tHost.bust{margin-bottom:-6px;height:360px}
 .tHit,.tRack{position:relative;z-index:2}
-.tSay{position:absolute;left:50%;transform:translateX(-50%);bottom:340px;white-space:nowrap;background:#fffaf0;border:4px solid #2a170a;border-radius:26px;padding:9px 18px;font-weight:900;font-size:19px;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.25);z-index:3;transition:bottom .25s}
-.tSay::after{content:"";position:absolute;left:46%;bottom:-26px;width:22px;height:26px;background:#fffaf0;border-right:4px solid #2a170a;border-bottom:4px solid #2a170a;border-bottom-right-radius:26px;transform:skewX(-18deg)}
-.tSay::before{content:"";position:absolute;left:43%;bottom:-4px;width:30px;height:8px;background:#fffaf0;z-index:1}
-.tSay.pop{animation:pop .3s ease-out}
+.tSay{position:absolute;left:0;right:0;margin:0 auto;width:max-content;max-width:92%;bottom:340px;z-index:3;white-space:normal;text-align:center;
+  background:linear-gradient(180deg,#fffdf6,#fff1d6);border:2.5px solid #6b4422;border-radius:22px;padding:9px 18px 10px;font-weight:600;font-size:19px;line-height:1.2;color:#3a2412;
+  box-shadow:0 4px 0 rgba(107,68,34,.35),0 8px 16px rgba(0,0,0,.25);transition:bottom .35s cubic-bezier(.3,1.3,.5,1),opacity .2s;transform-origin:50% 120%}
+.tSay::after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:16px;margin-left:-8px;background:#fff1d6;border-right:2.5px solid #6b4422;border-bottom:2.5px solid #6b4422;border-bottom-right-radius:4px;transform:rotate(45deg)}
+.tSay.pop{animation:tSayPop .32s cubic-bezier(.3,1.6,.5,1)}
+.tSay.off{opacity:0;pointer-events:none}
+@keyframes tSayPop{0%{transform:scale(.85);opacity:.4}100%{transform:scale(1);opacity:1}}
+.tGhost{position:absolute;bottom:0;left:50%;transform-origin:50% 100%;pointer-events:none;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .tHit{height:40px;text-align:center;font-size:30px;font-weight:900;color:#c9ffe4;-webkit-text-stroke:2px #052e1b;paint-order:stroke fill;text-shadow:0 3px 0 #052e1b,0 0 16px rgba(25,194,122,.9);text-transform:uppercase;margin-top:4px}
 .tRack{margin:0 -4px 0;padding:12px 6px 14px;border-radius:20px;background:linear-gradient(180deg,#b97b42,#7a4a22);border:3px solid var(--woodD);box-shadow:inset 0 3px 0 rgba(255,255,255,.2),0 7px 0 #3e2410,0 12px 16px rgba(0,0,0,.35)}
 .tLetters{display:flex;justify-content:center;gap:6px}
@@ -2364,14 +2368,14 @@ addEventListener("resize", () => { if (G?.playing){ layoutWheel(); renderBoard()
 const TT = (pt, en, hu) => LANG_ID === "en" ? en : LANG_ID === "hu" ? hu : pt;
 const TITAN_ALL = {
  en: {
-  5: "chair tiger zebra pizza house mouse happy music water queen juice apple ghost piano robot truck joker sugar fruit candy beach world thumb knife river",
-  6: "banana monkey purple yellow jungle pencil rocket bottle summer doctor wizard butter coffee cheese guitar potato turtle puzzle circus bridge school hungry family winter",
-  7: "chicken dolphin balloon penguin giraffe library rainbow freedom journey holiday pumpkin captain blanket compass diamond fishing morning volcano tornado unicorn vampire bicycle"
+  5: "money house world woman happy phone watch music water drink sleep party light uncle dance sweet mouth month hotel table floor lunch paper dress queen glass truck magic river video crowd beach knife ghost photo coach teeth chair cream model paint storm clock plant pizza piano metal candy toast pilot juice wheel fruit robin apple tiger crown couch grass cabin sheep robot cliff salad mouse fairy frame fence chips shark motor tooth socks brick brush eagle towel wagon bacon pearl puppy flame medal bench chess skirt whale goose thumb jeans drums stamp torch olive scarf pasta jelly grill sushi comet onion flour flute broom panda gravy berry basil chalk apron skunk rugby zebra cello tulip quilt otter koala kayak igloo",
+  6: "family school police doctor number dinner coffee camera window hungry planet summer engine bottle cousin market bridge ticket cheese spring castle pocket winter jacket yellow mirror monkey dragon button garage guitar orange tunnel butter rabbit turkey jungle circus hammer rocket locker gloves fridge bucket waiter farmer cowboy cookie tennis needle spider potato soccer cherry turtle pillow basket cotton purple carpet banana pepper helmet collar ladder sunset puzzle wizard boxing hockey laptop pirate harbor donkey peanut autumn pencil salmon tomato violin chorus saddle shovel barber banker lizard cereal kettle kitten carrot bakery pickle sponge yogurt muffin blouse beaver beetle magnet noodle napkin meadow zipper oyster goblin cactus almond sledge mammal jigsaw walrus raisin teapot eraser sandal cashew mitten",
+  7: "morning brother husband country captain evening picture history station message machine village kitchen reading weekend freedom monster soldier program ancient weather journey century airport glasses traffic factory vehicle holiday uniform parking fishing thunder fashion library garbage quarter package network diamond plastic classic drawing crystal vampire shelter laundry surgeon highway battery blanket leather luggage cabinet speaker ceiling sweater balloon sausage curtain rainbow dentist mansion climate bicycle painter harvest buffalo cricket cottage pudding haircut railway stadium whisper lobster pumpkin popcorn volcano feather coconut sunrise rooster nursery mustard jasmine blossom gorilla pyramid trumpet penguin cartoon bathtub scooter compass heating tractor vanilla cabbage pajamas mermaid chimney biscuit shampoo dolphin lantern mineral octopus tornado mailbox panther eclipse printer lettuce pancake peacock vitamin texture unicorn seafood outdoor rooftop sticker cushion hamster raccoon spinach giraffe iceberg pilgrim orchard oatmeal seaweed brownie trolley catfish blender snowman jukebox ostrich seagull pelican firefly sandbox ladybug granola desktop"
  },
  hu: {
-  5: "kutya tojás virág könyv barát torta labda vonat fagyi csoki papír majom tükör gomba kalap meggy lámpa kacsa rádió doboz csiga játék hétfő zokni kabát pizza",
-  6: "zsiráf tigris kenyér mosoly csirke iskola farkas tenger varázs herceg király palack árnyék szerda ceruza",
-  7: "kastély vacsora kolbász kertész esernyő telefon bicikli pulóver malacka tanárnő borotva sárkány csillag papagáj"
+  5: "ember munka orvos játék kutya barát bácsi szoba könyv tanár kulcs pohár doboz levél vihar folyó iroda majom lakás pálya papír gyűrű medve kígyó labda rádió ablak tojás virág pizza óriás óceán bohóc táska mobil lámpa cukor torta kalap kincs lovag hétfő tükör jármű leves lecke mosdó kacsa lemez tanya tégla homok kalóz fürdő kabát villa ünnep felhő apuka napló sapka mókus bálna gomba posta banán metró zokni vödör fagyi kórus kanál gitár keksz tinta vasút kakas sátor leány holló csiga polip fülke szőlő mackó bunda borsó zebra gólya liszt borjú kakaó bokor fenyő kendő ostor pumpa lepke füzet lapát kréta malom bolha fotel",
+  6: "király gyerek kölyök rendőr iskola herceg levegő kórház bolygó csapda repülő pilóta csirke farkas asztal tenger vendég csésze sziget vadász kártya tigris térkép villám konyha rakéta anyuka mosoly pincér nyuszi torony énekes kenyér hajnal lépcső tészta szerda nadrág zuhany árnyék múzeum öltöny bárány festék űrhajó tavasz szobor kecske tündér zászló sólyom kanapé zacskó teknős saláta kutyus pulyka kávézó csónak bagoly takaró lepedő postás csengő varázs koktél barack galamb pecsét tányér parfüm görény hentes palack halász kagyló köpeny puding sirály bőrönd csizma citrom harang bajusz csokor delfin mágnes lámpás hattyú gyöngy uborka tökmag strand lekvár mérleg dinnye gyapjú ceruza papucs hegedű virsli áfonya lencse kakukk kókusz tücsök bundás vakond zsiráf szilva kémény köntös tapéta fecske erkély padlás távcső pokróc",
+  7: "délután vacsora ajándék telefon reggeli gyermek verseny templom csillag patkány sárkány szakács folyosó mikulás barátnő tanárnő hétvége tűzoltó krumpli kastély fénykép színház elefánt napfény szőnyeg űrhajós barlang cirkusz narancs kaszinó függöny kesztyű szarvas gyertya cukorka zongora kolbász pingvin gorilla szappan jégkrém mellény pásztor bicikli piramis diploma fodrász karkötő szoknya paprika mazsola vízesés iránytű papagáj joghurt kiscica szúnyog hóvihar pizsama malacka borotva szivacs pulóver esernyő mókusok ananász hörcsög muzsika piskóta fogkefe pörkölt kenguru tejszín mosógép mandula kemping traktor kerámia hóember horgony pelikán szöcske szalámi"
  },
  pt: {
   5: "luxar mundo filho amigo feliz manhã papai terra velho festa cinco filme livro linha lindo rapaz campo sonho hotel caixa velha chave vista clube vinho verão banho pista dança piada peixe perna beijo vento palco ponte chuva baile jogos peito curso lição pizza corda placa bruxa areia tribo vidro disco noivo pulso burro museu febre piano coroa túnel ombro turma moeda letra calça cinto golfe arroz meias julho luvas circo junho dólar milho traje radar texto praça nuvem blusa forno ninho pilha poeta gripe cesta lápis ninja zumbi morro susto fogos fruta tampa balão batom manga cueca nozes bicho pudim brisa jaula lenha vagão sushi bolha sítio tosse fogão globo tango quilo fatia galho prego panda capuz tábua janta garra pombo menta neném pente polvo zíper sauna dedão ducha caldo jarra bambu melão zebra dardo pomba vespa truta graxa couve gorro pavão horta grilo cacau lebre harpa perua pomar pulga tecla cacto cravo touca hiena leque canja mamão tufão lírio lousa telha urubu miojo coala cílio cupim samba",
@@ -2455,8 +2459,9 @@ function titanTimer(){
   T.timer = setInterval(() => {
     T.time--;
     // demorando na mesma palavra: o Papius aparece com a lupa e lembra do "embaralha"
-    if (!T.lock && !T.lupa && T.time > 10 && Date.now() - (T.wordAt || 0) > 9000){
-      T.lupa = 1; tPose("papLupa", TT("Hmm… tá difícil? Diga “embaralha”!", "Hmm… tricky one? Say “shuffle”!", "Hmm… nehéz? Mondd: „keverd”!"));
+    if (!T.lock && !T.lupa && T.time > 10 && Date.now() - (T.wordAt || 0) > 10000){
+      T.lupa = 1; tPose("papLupa", null);
+      setTimeout(() => { if (T?.playing && !T.lock && T.lupa === 1){ T.lupa = 2; tRest(); } }, 2600);
     }
     updTitan(); if (T.time <= 5 && T.time > 0) SFX.tick(); if (T.time <= 0) endTitan();
   }, 1000);
@@ -2464,20 +2469,32 @@ function titanTimer(){
 function stopTitan(){ if (!T) return; T.playing = false; T.paused = false; clearInterval(T.timer); micOff(); }
 function tBubble(){
   const im = $("tHost"), st = im.parentElement; if (!im.complete || !im.naturalHeight) return;
-  const h = im.offsetHeight, bust = im.classList.contains("bust");
-  $("tSay").style.bottom = Math.min(st.clientHeight - 56, h + (bust ? 2 : 6) + 18) + "px";
+  // altura desenhada (a imagem larga fica menor que a caixa): o balão fica sempre pertinho da cabeça
+  const h = Math.min(im.offsetHeight, im.offsetWidth * im.naturalHeight / im.naturalWidth), bust = im.classList.contains("bust");
+  $("tSay").style.bottom = Math.min(st.clientHeight - 56, h + (bust ? -6 : 0) + 18) + "px";
 }
 function tPose(k, say){
-  const im = $("tHost"); im.onload = tBubble;
-  if (S[k] && im.dataset.k !== k){ im.dataset.k = k; im.src = S[k].src; im.classList.toggle("bust", !/Full$/.test(k)); im.classList.remove("pop"); void im.offsetWidth; im.classList.add("pop"); }
-  if (say && $("tSay").innerHTML !== say){ const b = $("tSay"); b.innerHTML = say; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+  const im = $("tHost"), st = im.parentElement; im.onload = tBubble;
+  if (S[k] && im.dataset.k !== k){
+    // a pose velha some encolhendo e a nova entra com um "boing"
+    if (im.dataset.k && im.complete && im.naturalHeight && im.animate){
+      const r = im.getBoundingClientRect(), sr = st.getBoundingClientRect(), g = document.createElement("img");
+      g.className = "tGhost"; g.src = im.src; g.style.height = r.height + "px"; g.style.width = r.width + "px"; g.style.marginLeft = (-r.width / 2) + "px"; g.style.bottom = (sr.bottom - r.bottom) + "px";
+      st.appendChild(g); g.animate([{opacity: 1, transform: "scale(1)"}, {opacity: 0, transform: "scale(.94,1.04)"}], {duration: 220, easing: "ease-in", fill: "forwards"}).onfinish = () => g.remove();
+    }
+    im.dataset.k = k; im.src = S[k].src; im.classList.toggle("bust", !/Full$/.test(k));
+    if (im.animate) im.animate([{opacity: 0, transform: "scale(.9,1.08)"}, {opacity: 1, transform: "scale(1.05,.95)", offset: .55}, {transform: "scale(.98,1.02)", offset: .8}, {opacity: 1, transform: "scale(1)"}], {duration: 420, easing: "ease-out"});
+  }
+  const b = $("tSay");
+  if (say === null) b.classList.add("off");
+  else if (say){ b.classList.remove("off"); if (b.innerHTML !== say){ b.innerHTML = say; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
   tBubble();
 }
 function tRest(){ T.time <= 10 ? tPose("papClock", TT("Corre! Tá acabando!", "Hurry! Time's running out!", "Siess! Mindjárt lejár!")) : tPose("readingFull", TT("Fale a palavra!", "Say the word!", "Mondd ki a szót!")); }
 function updTitan(){
   const tt = Math.max(0, T.time); $("tTimer").textContent = Math.floor(tt / 60) + ":" + String(tt % 60).padStart(2, "0");
   $("tTimer").classList.toggle("low", T.time <= 10);
-  if (T.playing && !T.lock && !T.lupa) tRest();
+  if (T.playing && !T.lock && T.lupa !== 1) tRest();
   const nh = T.hits.length; $("tCount").textContent = `✔ ${nh} ` + TT(nh === 1 ? "palavra" : "palavras", nh === 1 ? "word" : "words", "szó");
 }
 function scramble(w){ let a; let k = 0; do { a = shuffleArr(w.split("")); } while (a.join("") === w && ++k < 20); return a; }
@@ -2492,7 +2509,7 @@ function titanHit(){
   T.lock = true; T.hits.push(T.cur);
   const shown = (DICT.get(T.cur) || T.cur), box = $("tLetters");
   box.innerHTML = [...shown.toUpperCase()].map(c => `<div class="ok">${esc(c)}</div>`).join("");
-  SFX.plim(); SFX.gritoCurto(); tPose("thumbsFull", pick(TT(["Isso aí!", "Muito bem!", "Arrasou!", "Que fera!", "Boa!"], ["Yes!", "Well done!", "Awesome!", "Nailed it!", "Great!"], ["Ez az!", "Szuper!", "Ügyes!", "Nagyon jó!", "Bravó!"])));
+  SFX.plim(); SFX.gritoCurto(); tPose("thumbsFull", pick(TT(["Isso aí!", "Muito bem!", "Arrasou!", "Que fera!", "Mandou muito!"], ["Yes!", "Well done!", "Awesome!", "Nailed it!", "Great!"], ["Ez az!", "Szuper!", "Ügyes!", "Nagyon jó!", "Bravó!"])));
   updTitan();
   // a palavra certa desliza pra fora e a próxima já entra embaralhada
   setTimeout(() => {
