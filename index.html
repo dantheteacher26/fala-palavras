@@ -546,6 +546,15 @@ input[type=text]{width:100%;padding:12px;font-size:17px;border-radius:14px;borde
   <button class="btn ghost" id="langClose" style="color:var(--muted);border-color:#e0c99f;margin-top:10px">✕</button></div>
 </div>
 <!-- entrar ou convidado -->
+<div class="overlay hidden" id="rankAsk">
+  <div class="card center">
+    <h2 id="raT"></h2>
+    <p id="raP"></p>
+    <button class="btn gold" id="raGo"></button>
+    <button class="btn wood" id="raNo"></button>
+  </div>
+</div>
+
 <div class="overlay hidden" id="loginBox">
   <div class="card center">
     <h2>Como você quer jogar?</h2>
@@ -699,7 +708,6 @@ input[type=text]{width:100%;padding:12px;font-size:17px;border-radius:14px;borde
     <p>Quer mais 20 segundos?</p>
     <button class="btn leaf" id="watch"></button>
     <button class="btn gold" id="noExtra">Encerrar rodada</button>
-    <p class="muted">Versão de teste: o tempo extra é liberado sem anúncio de verdade.</p>
   </div></div>
 </div>
 
@@ -777,7 +785,7 @@ const TXT = {
     ["Salvar e jogar", "Save and play"], ["Voltar", "Back"], ["Sair da conta", "Sign out"], ["Sair do modo convidado", "Leave guest mode"],
     ["Coloque seu nome 🙂", "Type your name 🙂"],
     ["Sair da fase?", "Leave this level?"], ["Os pontos desta rodada não vão contar.", "Points from this round won't count."], ["Continuar jogando", "Keep playing"], ["Sair", "Leave"],
-    ["Acabou o tempo!", "Time's up!"], ["Quer mais 20 segundos?", "Want 20 more seconds?"], ["Assistir vídeo (+20s)", "Watch video (+20s)"],
+    ["Acabou o tempo!", "Time's up!"], ["Quer mais 20 segundos?", "Want 20 more seconds?"], ["⏱️ Mais 20 segundos", "⏱️ 20 more seconds"], ["Mais 20 segundos", "20 more seconds"],
     ["Encerrar rodada", "End round"], ["Versão de teste: o tempo extra é liberado sem anúncio de verdade.", "Test version: extra time is given without a real ad."],
     ["Palavras que valem, mas não estão no tabuleiro. Valem os mesmos pontos.", "Valid words that aren't on the board. They're worth the same points."],
     ["Palavras bônus", "Bonus words"], ["Fechar", "Close"], ["Nenhuma ainda.", "None yet."],
@@ -860,7 +868,7 @@ const TXT = {
     ["Salvar e jogar", "Mentés és játék"], ["Voltar", "Vissza"], ["Sair da conta", "Kijelentkezés"], ["Sair do modo convidado", "Kilépés a vendég módból"],
     ["Coloque seu nome 🙂", "Írd be a neved 🙂"],
     ["Sair da fase?", "Kilépsz a pályáról?"], ["Os pontos desta rodada não vão contar.", "Ennek a körnek a pontjai nem számítanak."], ["Continuar jogando", "Játék folytatása"], ["Sair", "Kilépés"],
-    ["Acabou o tempo!", "Lejárt az idő!"], ["Quer mais 20 segundos?", "Kérsz még 20 másodpercet?"], ["Assistir vídeo (+20s)", "Videó megnézése (+20 mp)"],
+    ["Acabou o tempo!", "Lejárt az idő!"], ["Quer mais 20 segundos?", "Kérsz még 20 másodpercet?"], ["⏱️ Mais 20 segundos", "⏱️ Még 20 másodperc"], ["Mais 20 segundos", "Még 20 másodperc"],
     ["Encerrar rodada", "Kör befejezése"], ["Versão de teste: o tempo extra é liberado sem anúncio de verdade.", "Tesztverzió: az extra időt valódi hirdetés nélkül kapod meg."],
     ["Palavras que valem, mas não estão no tabuleiro. Valem os mesmos pontos.", "Érvényes szavak, amelyek nincsenek a táblán. Ugyanannyi pontot érnek."],
     ["Palavras bônus", "Bónuszszavak"], ["Fechar", "Bezárás"], ["Nenhuma ainda.", "Még nincs."],
@@ -1092,7 +1100,7 @@ function renderMap(){
 updLevelBtn(1);
 $("again").innerHTML = `${I.replay} Jogar de novo`;
 $("toHome").innerHTML = `${I.home} Menu principal`;
-$("watch").innerHTML = `${I.video} Assistir vídeo (+20s)`;
+$("watch").innerHTML = `⏱️ Mais 20 segundos`;
 $("startBtn").innerHTML = `${I.play} Começar`;
 
 /* ================= IMAGENS ================= */
@@ -1989,6 +1997,20 @@ function renderUser(){
   else { c.classList.add("solo"); c.innerHTML = `<span>${auth.currentUser ? "Montar avatar" : "Entrar"}</span>`; }
 }
 $("userChip").onclick = () => (auth.currentUser || GUEST) ? openAvatar() : askLogin(null);
+
+/* convite pro ranking: depois da 2ª partida como convidado, e de novo a cada 8 */
+function rankInvite(){
+  if (auth.currentUser) return;
+  const n = (+store.get("fp_guestGames") || 0) + 1; store.set("fp_guestGames", n);
+  if (n !== 2 && !(n > 2 && (n - 2) % 8 === 0)) return;
+  $("raT").textContent = TT("Quer entrar no ranking? 🏆", "Want to join the ranking? 🏆", "Bekerülnél a ranglistára? 🏆");
+  $("raP").textContent = TT("Entre com sua conta Google para aparecer no ranking e não perder seu progresso, mesmo trocando de celular.", "Sign in with Google to appear in the ranking and keep your progress, even on a new phone.", "Lépj be a Google-fiókoddal, hogy megjelenj a ranglistán, és ne vesszen el a haladásod, akkor sem, ha telefont cserélsz.");
+  $("raGo").textContent = TT("Entrar com Google", "Sign in with Google", "Belépés Google-lal");
+  $("raNo").textContent = TT("Agora não", "Not now", "Most nem");
+  setTimeout(() => $("rankAsk").classList.remove("hidden"), 1600);
+}
+$("raGo").onclick = () => { $("rankAsk").classList.add("hidden"); login(); };
+$("raNo").onclick = () => $("rankAsk").classList.add("hidden");
 async function login(){
   const p = new GoogleAuthProvider();
   try{ await signInWithPopup(auth, p); }
@@ -2494,7 +2516,7 @@ function titanResult(res, idx){
   if (res.isFinal && res[0].transcript.trim().length >= 3){ clearTimeout(T.lupa); const heard = esc(res[0].transcript.trim().slice(0, 24)); tPose("papLupa", TT("Hmm… ouvi \"" + heard + "\"", "Hmm… I heard \"" + heard + "\"", "Hmm… ezt hallottam: \"" + heard + "\"")); T.lupa = setTimeout(() => { T.lupa = 0; if (T.playing && !T.lock) tRest(); }, 1800); }
 }
 async function endTitan(){
-  stopTitan(); wakeOff(); SFX.timeOut();
+  stopTitan(); wakeOff(); SFX.timeOut(); rankInvite();
   const n = T.n, c = T.hits.length, key = tKey(n), before = unlocked(PROFILE), best = PROFILE?.[key] || 0;
   $("tScore").textContent = c; $("tWl").textContent = TT((c === 1 ? "palavra" : "palavras") + " em 1 minuto", (c === 1 ? "word" : "words") + " in 1 minute", "szó 1 perc alatt");
   $("tWords").innerHTML = T.hits.length ? T.hits.map(k => `<span>${esc(DICT.get(k) || k)}</span>`).join("") : `<span class="muted" style="background:none;border:0">${TT("Nenhuma desta vez. Bora de novo!", "None this time. Let's go again!", "Most egy sem. Próbáld újra!")}</span>`;
@@ -2524,8 +2546,9 @@ let G = null, rec = null, BFEL = null;
 function play(mode, lvl){
   audioInit();
   if (!READY){ alert("Ainda carregando as palavras, tente de novo em alguns segundos."); return; }
-  if (!auth.currentUser && !GUEST){ askLogin(mode); PENDING_LV = lvl; return; }
-  if (!PROFILE?.name){ PENDING = mode; openAvatar(); return; }
+  // quem ainda não entrou joga direto como convidado; o convite pro ranking vem depois de 2 partidas
+  if (!auth.currentUser && !GUEST){ GUEST = true; store.set("fp_guest_on", "1"); PROFILE = loadGuest(); saveGuest(); renderUser(); }
+  if (!PROFILE?.name){ PENDING = mode; PENDING_LV = lvl; openAvatar(); return; }
   startGame(mode, lvl);
 }
 $("playDaily").onclick = () => play("daily");
@@ -2987,7 +3010,7 @@ $("noExtra").onclick = () => { $("extraBox").classList.add("hidden"); finish(); 
 
 async function finish(){
   wakeOff();
-  if (G.finished) return; G.finished = true;
+  if (G.finished) return; G.finished = true; rankInvite();
   G.playing = false; clearInterval(G.timer); micOff();
   drag = null; updSwipeWord();
   $("hostSay").classList.remove("show");
