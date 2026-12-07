@@ -509,7 +509,7 @@ html.arrived #splash,html.arrived .app,html.arrived .rbtn{transition:opacity .35
   <div class="menuCenter">
     <button class="playBig" id="playFree"></button>
     <button class="dailyCard" id="playDaily"></button>
-    <button class="dailyCard titanCard hidden" id="playTitan"><span class="dIc" id="titanIc">🦍</span><span><b>Desafio de Titãs</b><small>Só a voz · 1 minuto</small></span></button>
+    <button class="dailyCard titanCard hidden" id="playTitan"><span class="dIc" id="titanIc">🦍</span><span><b>Desafio de Titãs</b><small>Só a voz · 2 minutos</small></span></button>
     <div class="champs">
       <div class="champ plaque" id="champDay"></div>
       <div class="champ plaque" id="champWeek"></div>
@@ -639,7 +639,7 @@ html.arrived #splash,html.arrived .app,html.arrived .rbtn{transition:opacity .35
 <section id="titan" class="hidden">
   <div class="tTop"><button class="rbtn" id="tBack">←</button></div>
   <h1 class="tTitle">DESAFIO DE TITÃS</h1>
-  <p class="tSub">Você tem <b>1 minuto</b> pra acertar o maior número de palavras. É só falar! Diga <b>"embaralha"</b> pra misturar as letras.</p>
+  <p class="tSub">Você tem <b>2 minutos</b> pra acertar o maior número de palavras. É só falar! Diga <b>"embaralha"</b> pra misturar as letras.</p>
   <div id="titanLevels"></div>
   <div class="tRank"><div class="tTabs" id="tTabs"></div><ol id="tRankList"></ol></div>
 </section>
@@ -654,7 +654,7 @@ html.arrived #splash,html.arrived .app,html.arrived .rbtn{transition:opacity .35
       <h2 style="margin:0">Tempo!</h2>
       <div class="muted" style="font-weight:700">Você acertou</div>
       <div class="tBig" id="tScore">0</div>
-      <div style="font-weight:700" id="tWl">palavras em 1 minuto</div>
+      <div style="font-weight:700" id="tWl">palavras em 2 minutos</div>
       <div class="words" id="tWords"></div>
       <p id="tRec" style="font-weight:800;color:#0b6b3f;margin:10px 0 4px"></p>
       <div id="tFrame"></div>
@@ -1249,7 +1249,7 @@ $("langClose").onclick = () => $("langBox").classList.add("hidden");
   const L3 = (pt, en, hu) => LANG_ID === "en" ? en : LANG_ID === "hu" ? hu : pt;
   const TX = [[L3("Jogar", "Play", "Játék"), L3("Modo aventura", "Adventure mode", "Kalandmód")],
               [L3("Desafio do dia", "Daily challenge", "Napi kihívás"), L3("Uma fase nova por dia", "A new level every day", "Minden nap új pálya")],
-              [L3("Desafio de Titãs", "Titans Challenge", "Titánok kihívása"), L3("Só a voz · 1 minuto", "Voice only · 1 minute", "Csak hanggal · 1 perc")]];
+              [L3("Desafio de Titãs", "Titans Challenge", "Titánok kihívása"), L3("Só a voz · 2 minutos", "Voice only · 2 minutes", "Csak hanggal · 2 perc")]];
   document.querySelectorAll(".spMode").forEach((m, i) => { m.querySelector("b").textContent = TX[i][0]; m.querySelector("small").textContent = TX[i][1]; });
   if (S.mk7) $("spTitanIc").src = S.mk7.src; else $("spTitanIc").replaceWith("🦍");
   // depois de trocar a língua na abertura: tudo já aparece pronto, sem repetir a animação
@@ -2374,9 +2374,9 @@ const TITAN_ALL = {
   7: "kastély vacsora kolbász kertész esernyő telefon bicikli pulóver malacka tanárnő borotva sárkány csillag papagáj"
  },
  pt: {
-  5: "luxar chuva livro festa peixe zebra bolha junho julho mundo nuvem pulga chave samba pizza bicho filme ninja burro banho cinco campo leite manga porco gripe vinho garfo corpo nariz milho queda beijo amigo amiga sonho praça arroz limão melão verão tarde noite cueca praia dança fogão calça filho",
-  6: "girafa queijo janela macaco cavalo banana cabelo pijama bigode coelho frango joelho abelha orelha tucano panela tomate escova chutar jardim abraço sapato escola toalha ônibus feijão salada pepino batata chapéu óculos outono doente casaco pipoca lanche almoço jantar igreja cidade viagem música caneta esposa ovelha",
-  7: "caminho chinelo foguete mochila lagosta bolacha minhoca vizinho morango cenoura tesoura sorvete cadeira pimenta palavra esquilo galinha brincar abacaxi cozinha cerveja domingo segunda estrela telhado gatinho laranja relógio espelho inverno pássaro vestido padaria piscina futebol celular teclado caderno família"
+  5: "luxar mundo filho amigo feliz manhã papai terra velho festa cinco filme livro linha lindo rapaz campo sonho hotel caixa velha chave vista clube vinho verão banho pista dança piada peixe perna beijo vento palco ponte chuva baile jogos peito curso lição pizza corda placa bruxa areia tribo vidro disco noivo pulso burro museu febre piano coroa túnel ombro turma moeda letra calça cinto golfe arroz meias julho luvas circo junho dólar milho traje radar texto praça nuvem blusa forno ninho pilha poeta gripe cesta lápis ninja zumbi morro susto fogos fruta tampa balão batom manga cueca nozes bicho pudim brisa jaula lenha vagão sushi bolha sítio tosse fogão globo tango quilo fatia galho prego panda capuz tábua janta garra pombo menta neném pente polvo zíper sauna dedão ducha caldo jarra bambu melão zebra dardo pomba vespa truta graxa couve gorro pavão horta grilo cacau lebre harpa perua pomar pulga tecla cacto cravo touca hiena leque canja mamão tufão lírio lousa telha urubu miojo coala cílio cupim samba",
+  6: "semana garoto escola música jantar minuto bonito viagem doente bebida igreja cavalo janela rainha ônibus almoço buraco árvore prédio parede jornal parque chapéu jardim casaco sábado prêmio piloto frango quadro bairro pacote escada açúcar macaco fumaça coelho salada caneta cadela xícara tecido tapete planta trilha batata chutar orelha garçom joelho xadrez colher outono agulha gaveta bigode barata banana canhão sacola queixo escudo balcão feijão boneco maleta colete escova baleia gaiola peruca pijama violão pílula falcão pipoca risada pulmão suéter vacina panela vulcão tomate ovelha abelha trovão cartaz cereja novela tambor trator roupão tijolo coruja caneca moinho canela creche flauta camelo crachá sereia lençol patins xarope sirene geleia veludo mingau cupido abajur pepino jacaré mesada umbigo girafa pincel grelha pomada estojo faxina jaleco fivela mamute cabide pastel lontra muleta pernil bombom cuscuz girino topete quiabo chuchu bolota tucano goiaba farofa",
+  7: "família criança palavra segunda segredo celular estrada vestido planeta cerveja cozinha brincar pescoço soldado monstro garrafa futebol armário domingo amizade fazenda sorriso piscina revista inverno madeira espelho garagem sorvete telhado pintura vizinho galinha bateria palhaço desenho laranja gravata mochila quintal estátua cristal tubarão medalha retrato martelo feriado carinho varanda pimenta tornado foguete gatinho carroça abelhas lâmpada cortina estádio furacão balanço semente bandeja calçada lagosta caderno lixeira bolinho esquilo morcego coleira iogurte morango torrada gramado aquário lagarto padaria bússola natação legumes pêssego pelúcia neblina biquíni repolho lasanha pinguim abacaxi formiga cadeado teclado macacão vinagre hamster açougue bolacha chinelo caracol lagarta pipocas mesinha cegonha peneira ciclone confete cabrito copinho serrote latinha polenta verdura sapinho marmita roseira coxinha moqueca"
  }
 };
 const TITAN_WORDS = TITAN_ALL[LANG_ID] || null;
@@ -2401,11 +2401,11 @@ async function loadTitanRank(){
 }
 $("playTitan").classList.toggle("hidden", !TITAN_WORDS);
 $("playTitan").querySelector("b").textContent = TT("Desafio de Titãs", "Titans Challenge", "Titánok kihívása");
-$("playTitan").querySelector("small").textContent = TT("Só a voz · 1 minuto", "Voice only · 1 minute", "Csak hanggal · 1 perc");
+$("playTitan").querySelector("small").textContent = TT("Só a voz · 2 minutos", "Voice only · 2 minutes", "Csak hanggal · 2 perc");
 document.querySelector(".tTitle").textContent = TT("DESAFIO DE TITÃS", "TITANS CHALLENGE", "TITÁNOK KIHÍVÁSA");
-document.querySelector(".tSub").innerHTML = TT(`Você tem <b>1 minuto</b> pra acertar o maior número de palavras. É só falar! Diga <b>"embaralha"</b> pra misturar as letras.`,
-  `You have <b>1 minute</b> to guess as many words as you can. Just say them! Say <b>"shuffle"</b> to mix the letters.`,
-  `<b>1 perced</b> van, hogy minél több szót kitalálj. Csak mondd ki! Mondd, hogy <b>„keverd”</b>, és összekeverem a betűket.`);
+document.querySelector(".tSub").innerHTML = TT(`Você tem <b>2 minutos</b> pra acertar o maior número de palavras. É só falar! Diga <b>"embaralha"</b> pra misturar as letras.`,
+  `You have <b>2 minutes</b> to guess as many words as you can. Just say them! Say <b>"shuffle"</b> to mix the letters.`,
+  `<b>2 perced</b> van, hogy minél több szót kitalálj. Csak mondd ki! Mondd, hogy <b>„keverd”</b>, és összekeverem a betűket.`);
 $("tMic").lastChild.textContent = TT("Ouvindo", "Listening", "Figyelek");
 $("tEnd").querySelector("h2").textContent = TT("Tempo!", "Time's up!", "Lejárt az idő!");
 $("tEnd").querySelector(".muted").textContent = TT("Você acertou", "You got", "Eltaláltál");
@@ -2438,7 +2438,7 @@ function titanOrder(n, all){
 function startTitan(n){
   audioInit();
   const words = titanOrder(n, TITAN_WORDS[n].trim().split(/\s+/).map(w => { const k = norm(w); if (!DICT.has(k)) DICT.set(k, w); return k; }));
-  T = { n, words, i: 0, hits: [], time: 60, playing: true, timer: null, lock: false, cmd: {} };
+  T = { n, words, i: 0, hits: [], time: 120, playing: true, timer: null, lock: false, cmd: {} };
   $("tEnd").classList.add("hidden");
   const lv = TITAN_LV.find(x => x[0] === n);
   $("tLvlPill").innerHTML = (TITAN_IMG[n] ? `<img src="${TITAN_IMG[n]}" style="height:32px;vertical-align:middle;margin:-6px 6px -6px 0">` : lv[2] + " ") + lv[1];
@@ -2452,7 +2452,14 @@ function startTitan(n){
 }
 function titanTimer(){
   clearInterval(T.timer);
-  T.timer = setInterval(() => { T.time--; updTitan(); if (T.time <= 5 && T.time > 0) SFX.tick(); if (T.time <= 0) endTitan(); }, 1000);
+  T.timer = setInterval(() => {
+    T.time--;
+    // demorando na mesma palavra: o Papius aparece com a lupa e lembra do "embaralha"
+    if (!T.lock && !T.lupa && T.time > 10 && Date.now() - (T.wordAt || 0) > 9000){
+      T.lupa = 1; tPose("papLupa", TT("Hmm… tá difícil? Diga “embaralha”!", "Hmm… tricky one? Say “shuffle”!", "Hmm… nehéz? Mondd: „keverd”!"));
+    }
+    updTitan(); if (T.time <= 5 && T.time > 0) SFX.tick(); if (T.time <= 0) endTitan();
+  }, 1000);
 }
 function stopTitan(){ if (!T) return; T.playing = false; T.paused = false; clearInterval(T.timer); micOff(); }
 function tBubble(){
@@ -2476,9 +2483,9 @@ function updTitan(){
 function scramble(w){ let a; let k = 0; do { a = shuffleArr(w.split("")); } while (a.join("") === w && ++k < 20); return a; }
 function nextTitan(slide){
   if (T.i >= T.words.length){ shuffleArr(T.words); T.i = 0; }
-  T.cur = T.words[T.i]; tSeenAdd(T.n, T.cur, T.words.length);
+  T.cur = T.words[T.i]; tSeenAdd(T.n, T.cur, T.words.length); T.wordAt = Date.now(); T.lupa = 0;
   const box = $("tLetters");
-  box.innerHTML = scramble(T.cur).map(c => `<div>${c}</div>`).join("");
+  box.innerHTML = scramble((DICT.get(T.cur) || T.cur).toLowerCase()).map(c => `<div>${c}</div>`).join("");   // mostra o acento: pássaro tem Á
   [...box.children].forEach((t, i) => t.animate(slide ? [{ transform: "translateX(120vw)" }, { transform: "translateX(-8px)", offset: .8 }, { transform: "translateX(0)" }] : [{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: slide ? 340 : 300, delay: i * 25, easing: "ease-out", fill: "backwards" }));
 }
 function titanHit(){
@@ -2520,13 +2527,11 @@ function titanResult(res, idx){
     const ok = k => k === m || (k.length >= 3 && srt(k) !== sm && (phon(k) === pm || (Math.abs(k.length - m.length) <= 1 && lev(k, m) <= (m.length >= 7 ? 2 : 1)) || lev(phon(k), pm) <= (m.length >= 7 ? 2 : 1)));
     if (cands.some(ok)){ titanHit(); return; }
   }
-  // ouviu algo que não é a palavra: o Papius confere com a lupa
-  if (res.isFinal && res[0].transcript.trim().length >= 3){ clearTimeout(T.lupa); const heard = esc(res[0].transcript.trim().slice(0, 24)); tPose("papLupa", TT("Hmm… ouvi \"" + heard + "\"", "Hmm… I heard \"" + heard + "\"", "Hmm… ezt hallottam: \"" + heard + "\"")); T.lupa = setTimeout(() => { T.lupa = 0; if (T.playing && !T.lock) tRest(); }, 1800); }
 }
 async function endTitan(){
   stopTitan(); wakeOff(); SFX.timeOut(); rankInvite();
   const n = T.n, c = T.hits.length, key = tKey(n), before = unlocked(PROFILE), best = PROFILE?.[key] || 0;
-  $("tScore").textContent = c; $("tWl").textContent = TT((c === 1 ? "palavra" : "palavras") + " em 1 minuto", (c === 1 ? "word" : "words") + " in 1 minute", "szó 1 perc alatt");
+  $("tScore").textContent = c; $("tWl").textContent = TT((c === 1 ? "palavra" : "palavras") + " em 2 minutos", (c === 1 ? "word" : "words") + " in 2 minutes", "szó 2 perc alatt");
   $("tWords").innerHTML = T.hits.length ? T.hits.map(k => `<span>${esc(DICT.get(k) || k)}</span>`).join("") : `<span class="muted" style="background:none;border:0">${TT("Nenhuma desta vez. Bora de novo!", "None this time. Let's go again!", "Most egy sem. Próbáld újra!")}</span>`;
   $("tRec").innerHTML = c > best ? `${S.papRecord ? `<img src="${S.papRecord.src}" style="height:170px;display:block;margin:0 auto 4px">` : ""}${best ? TT("🏆 Novo recorde!", "🏆 New record!", "🏆 Új rekord!") : TT("🏆 Seu primeiro recorde!", "🏆 Your first record!", "🏆 Az első rekordod!")}` : `${TT("Seu recorde", "Your record", "A rekordod")}: ${best}`;
   if (PROFILE && c > best) PROFILE[key] = c;
