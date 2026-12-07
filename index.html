@@ -2421,11 +2421,11 @@ function titanResult(res, idx){
     const toks = res[a].transcript.trim().split(/\s+/).map(clean).filter(Boolean);
     const cands = [...toks, toks.join("")]; for (let i = 0; i + 1 < toks.length; i++) cands.push(toks[i] + toks[i+1]);
     const pm = phon(m);
-    const ok = k => k === m || (k.length >= 3 && srt(k) !== sm && (phon(k) === pm || (Math.abs(k.length - m.length) <= 1 && lev(k, m) <= (m.length >= 7 ? 2 : 1)) || (m.length >= 5 && lev(phon(k), pm) <= 1)));
+    const ok = k => k === m || (k.length >= 3 && srt(k) !== sm && (phon(k) === pm || (Math.abs(k.length - m.length) <= 1 && lev(k, m) <= (m.length >= 7 ? 2 : 1)) || lev(phon(k), pm) <= (m.length >= 7 ? 2 : 1)));
     if (cands.some(ok)){ titanHit(); return; }
   }
   // ouviu algo que não é a palavra: o Papius confere com a lupa
-  if (res.isFinal && res[0].transcript.trim().length >= 3){ clearTimeout(T.lupa); tPose("papLupa", TT("Hmm… não é essa!", "Hmm… not that one!", "Hmm… nem ez az!")); T.lupa = setTimeout(() => { T.lupa = 0; if (T.playing && !T.lock) tRest(); }, 1300); }
+  if (res.isFinal && res[0].transcript.trim().length >= 3){ clearTimeout(T.lupa); const heard = esc(res[0].transcript.trim().slice(0, 24)); tPose("papLupa", TT("Hmm… ouvi \"" + heard + "\"", "Hmm… I heard \"" + heard + "\"", "Hmm… ezt hallottam: \"" + heard + "\"")); T.lupa = setTimeout(() => { T.lupa = 0; if (T.playing && !T.lock) tRest(); }, 1800); }
 }
 async function endTitan(){
   stopTitan(); wakeOff(); SFX.timeOut();
