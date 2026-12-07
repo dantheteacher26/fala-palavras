@@ -2278,9 +2278,9 @@ const TITAN_ALL = {
   7: "kastély vacsora kolbász kertész esernyő telefon bicikli pulóver malacka tanárnő borotva sárkány csillag papagáj"
  },
  pt: {
-  5: "luxar chuva livro festa peixe zebra bolha junho julho mundo nuvem pulga chave samba pizza bicho filme ninja burro banho cinco campo",
-  6: "girafa queijo janela macaco cavalo banana cabelo pijama bigode coelho frango joelho abelha orelha tucano panela tomate escova chutar jardim",
-  7: "caminho chinelo foguete mochila lagosta bolacha minhoca vizinho morango cenoura tesoura sorvete cadeira pimenta palavra esquilo galinha brincar abacaxi"
+  5: "luxar chuva livro festa peixe zebra bolha junho julho mundo nuvem pulga chave samba pizza bicho filme ninja burro banho cinco campo leite manga porco gripe vinho garfo corpo nariz milho queda beijo amigo amiga sonho praça arroz limão melão verão tarde noite cueca praia dança fogão calça filho",
+  6: "girafa queijo janela macaco cavalo banana cabelo pijama bigode coelho frango joelho abelha orelha tucano panela tomate escova chutar jardim abraço sapato escola toalha ônibus feijão salada pepino batata chapéu óculos outono doente casaco pipoca lanche almoço jantar igreja cidade viagem música caneta esposa ovelha",
+  7: "caminho chinelo foguete mochila lagosta bolacha minhoca vizinho morango cenoura tesoura sorvete cadeira pimenta palavra esquilo galinha brincar abacaxi cozinha cerveja domingo segunda estrela telhado gatinho laranja relógio espelho inverno pássaro vestido padaria piscina futebol celular teclado caderno família"
  }
 };
 const TITAN_WORDS = TITAN_ALL[LANG_ID] || null;
@@ -2327,9 +2327,21 @@ $("tShuf").onclick = () => titanShuffle();
 $("tAgain").onclick = () => startTitan(T.n);
 $("tMenu").onclick = () => { $("tEnd").classList.add("hidden"); show("titan"); renderTitanMenu(); MUSIC.play("menu"); };
 
+// lembra as palavras que o jogador já viu: as novas vêm primeiro (embaralhadas) e a 1ª nunca repete a da partida anterior
+const tSeenKey = n => LK("titanSeen" + n);
+function tSeenGet(n){ try{ return JSON.parse(store.get(tSeenKey(n)) || "[]"); }catch(e){ return []; } }
+function tSeenAdd(n, w, total){ const a = tSeenGet(n).filter(x => x !== w); a.push(w); store.set(tSeenKey(n), JSON.stringify(a.slice(-Math.max(1, Math.floor(total * .7))))); }
+function titanOrder(n, all){
+  const seen = tSeenGet(n), fresh = shuffleArr(all.filter(w => !seen.includes(w))), old = seen.filter(w => all.includes(w));
+  const out = [...fresh, ...old];
+  const lastFirst = store.get(tSeenKey(n) + "-first");
+  if (out.length > 1 && out[0] === lastFirst){ const j = 1 + Math.floor(Math.random() * (out.length - 1)); [out[0], out[j]] = [out[j], out[0]]; }
+  store.set(tSeenKey(n) + "-first", out[0]);
+  return out;
+}
 function startTitan(n){
   audioInit();
-  const words = shuffleArr(TITAN_WORDS[n].trim().split(/\s+/).map(w => { const k = norm(w); if (!DICT.has(k)) DICT.set(k, w); return k; }));
+  const words = titanOrder(n, TITAN_WORDS[n].trim().split(/\s+/).map(w => { const k = norm(w); if (!DICT.has(k)) DICT.set(k, w); return k; }));
   T = { n, words, i: 0, hits: [], time: 60, playing: true, timer: null, lock: false, cmd: {} };
   $("tEnd").classList.add("hidden");
   const lv = TITAN_LV.find(x => x[0] === n);
@@ -2368,7 +2380,7 @@ function updTitan(){
 function scramble(w){ let a; let k = 0; do { a = shuffleArr(w.split("")); } while (a.join("") === w && ++k < 20); return a; }
 function nextTitan(slide){
   if (T.i >= T.words.length){ shuffleArr(T.words); T.i = 0; }
-  T.cur = T.words[T.i];
+  T.cur = T.words[T.i]; tSeenAdd(T.n, T.cur, T.words.length);
   const box = $("tLetters");
   box.innerHTML = scramble(T.cur).map(c => `<div>${c}</div>`).join("");
   [...box.children].forEach((t, i) => t.animate(slide ? [{ transform: "translateX(120vw)" }, { transform: "translateX(-8px)", offset: .8 }, { transform: "translateX(0)" }] : [{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: slide ? 340 : 300, delay: i * 25, easing: "ease-out", fill: "backwards" }));
