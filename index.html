@@ -476,6 +476,15 @@ html{background:#0b3d26 url(img-bg.webp) center 60%/cover}
 body.leaving #splash,body.leaving .app,body.leaving .rbtn,body.leaving .langBtn{opacity:0!important;transition:opacity .22s ease!important}
 html.arriving #splash,html.arriving .app,html.arriving .rbtn{opacity:0!important}
 html.arrived #splash,html.arrived .app,html.arrived .rbtn{transition:opacity .35s ease}
+
+/* App: instruções pra pôr o jogo na tela do celular */
+.appCard{max-width:380px;width:92%}
+.appIc{width:84px;height:84px;border-radius:20px;box-shadow:0 4px 0 rgba(0,0,0,.25);margin-top:-4px}
+.appSteps{text-align:left;margin:10px 0 14px;padding:0;list-style:none;counter-reset:st}
+.appSteps li{counter-increment:st;display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:600;line-height:1.35}
+.appSteps li:before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#ffd76a,var(--gold));border:2px solid #a87400;display:grid;place-items:center;font-weight:800;color:var(--ink)}
+.appSteps .key{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid #d8c4a0;border-radius:8px;padding:1px 7px;white-space:nowrap}
+.appSteps svg{width:16px;height:16px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -549,7 +558,20 @@ html.arrived #splash,html.arrived .app,html.arrived .rbtn{transition:opacity .35
   <button data-nav="home" class="on"></button>
   <button data-nav="rank"></button>
   <button data-nav="avatar"></button>
+  <button data-nav="app" id="navApp"></button>
 </nav>
+
+<!-- colocar o jogo na tela do celular -->
+<div class="overlay hidden" id="appBox">
+  <div class="card center appCard">
+    <img class="appIc" src="icone-192.png" alt="">
+    <h2 id="apT"></h2>
+    <p class="muted" id="apS"></p>
+    <ol class="appSteps" id="apSteps"></ol>
+    <button class="btn gold hidden" id="apInstall"></button>
+    <button class="btn wood" id="apClose"></button>
+  </div>
+</div>
 
 <!-- idioma -->
 <div class="overlay hidden" id="langBox">
@@ -1083,10 +1105,15 @@ updDailyLeft(); setInterval(updDailyLeft, 30000);
 $("navbar").querySelector('[data-nav="home"]').innerHTML = `${I.home}Início`;
 $("navbar").querySelector('[data-nav="rank"]').innerHTML = `${I.trophy}Ranking`;
 $("navbar").querySelector('[data-nav="avatar"]').innerHTML = `${I.person}Avatar`;
+$("navApp").innerHTML = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg>App`;
+// quem já abriu pela tela inicial não precisa do botão
+const STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+if (STANDALONE) $("navApp").remove();
 $("navbar").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; SFX.wood && SFX.wood();
   const to = b.dataset.nav;
   if (to === "avatar"){ if (!auth.currentUser && !GUEST){ askLogin(null); return; } openAvatar(); return; }
+  if (to === "app"){ openAppBox(); return; }
   show(to); if (to === "rank") loadRanking();
 });
 function updLevelBtn(L = 1){ if (typeof FASES_ON !== "undefined" && FASES_ON && FASES.length) L = Math.min(L, FASES.length); $("playFree").innerHTML = `<b>${I.play} Modo aventura</b><span>Fase ${L}</span>`; }
@@ -1233,6 +1260,30 @@ document.addEventListener("visibilitychange", () => document.hidden ? onHidden()
 addEventListener("pagehide", onHidden);
 addEventListener("blur", () => { if (document.hidden) onHidden(); });
 
+
+/* ===== colocar o jogo na tela do celular (sem loja) ===== */
+let INSTALL_EVT = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALL_EVT = e; });
+function openAppBox(){
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const SHARE = `<svg viewBox="0 0 24 24" fill="none" stroke="#1f6fd6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>`;
+  const PLUS = `<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`;
+  $("apT").textContent = TT("Fala Palavras no seu celular", "Fala Palavras on your phone", "Fala Palavras a telefonodon");
+  $("apS").textContent = TT("Não precisa baixar nada: o jogo fica na tela inicial e abre em tela cheia, igual a um app.", "No download needed: the game sits on your home screen and opens full screen, just like an app.", "Nem kell letölteni semmit: a játék a kezdőképernyőre kerül, és teljes képernyőn nyílik meg, mint egy app.");
+  $("apSteps").innerHTML = ios
+    ? [TT(`Toque em <span class="key">${SHARE} Compartilhar</span>`, `Tap <span class="key">${SHARE} Share</span>`, `Koppints a <span class="key">${SHARE} Megosztás</span> gombra`),
+       TT(`Escolha <span class="key">${PLUS} Adicionar à Tela de Início</span>`, `Choose <span class="key">${PLUS} Add to Home Screen</span>`, `Válaszd: <span class="key">${PLUS} Főképernyőhöz adás</span>`),
+       TT("Toque em <b>Adicionar</b>. Pronto: o Papius aparece no seu celular!", "Tap <b>Add</b>. Done: Papius shows up on your phone!", "Koppints a <b>Hozzáadás</b> gombra. Kész: Papius ott van a telefonodon!")].map(x => `<li><span>${x}</span></li>`).join("")
+    : [TT(`Toque nos <span class="key">⋮</span> no canto de cima do navegador`, `Tap the <span class="key">⋮</span> at the top of the browser`, `Koppints a böngésző tetején a <span class="key">⋮</span> gombra`),
+       TT(`Escolha <span class="key">Instalar app</span> ou <span class="key">Adicionar à tela inicial</span>`, `Choose <span class="key">Install app</span> or <span class="key">Add to Home screen</span>`, `Válaszd: <span class="key">Alkalmazás telepítése</span> vagy <span class="key">Hozzáadás a kezdőképernyőhöz</span>`),
+       TT("Confirme. Pronto: o Papius aparece no seu celular!", "Confirm. Done: Papius shows up on your phone!", "Erősítsd meg. Kész: Papius ott van a telefonodon!")].map(x => `<li><span>${x}</span></li>`).join("");
+  $("apInstall").textContent = TT("Instalar agora", "Install now", "Telepítés most");
+  $("apInstall").classList.toggle("hidden", !INSTALL_EVT);
+  $("apClose").textContent = TT("Fechar", "Close", "Bezárás");
+  $("appBox").classList.remove("hidden");
+}
+$("apInstall").onclick = async () => { if (!INSTALL_EVT) return; INSTALL_EVT.prompt(); try{ await INSTALL_EVT.userChoice; }catch(e){} INSTALL_EVT = null; $("appBox").classList.add("hidden"); };
+$("apClose").onclick = () => $("appBox").classList.add("hidden");
 /* ================= IDIOMA ================= */
 function setLang(id){
   if (id === LANG_ID) return; store.set("fp_lang", id);
