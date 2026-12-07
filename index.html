@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem("fp_resume"))document.documentElement.classList.add("arriving")}catch(e){}</script>
 <style>
 :root{
   --wood:#9a6232;--woodD:#5e3716;--woodL:#c48a52;--woodXL:#e2b27a;
@@ -25,7 +26,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 body{font-family:"Fredoka",system-ui,sans-serif;color:var(--ink);background:#0b3d26;overflow-x:hidden;-webkit-user-select:none;user-select:none}
-.bgimg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center 60%;pointer-events:none}
+.bgimg{position:fixed;inset:0;z-index:0;background:url(img-bg.webp) center 60%/cover;pointer-events:none}
 .bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,36,20,.35) 0%,rgba(8,36,20,0) 35%,rgba(8,36,20,0) 65%,rgba(8,36,20,.35) 100%)}
 .app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:12px 12px 130px;min-height:100vh}
 .hidden{display:none!important}
@@ -465,6 +466,12 @@ input[type=text]{width:100%;padding:12px;font-size:17px;border-radius:14px;borde
 #splash.fast *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
 #splash.fast .spL.idle .spBlk{animation-duration:2.4s!important;animation-delay:var(--d)!important}
 @media (max-height:700px){#splash{padding-top:calc(40px + env(safe-area-inset-top))}.spEmblem{width:min(70vw,290px)}.spModes{gap:9px;margin-top:10px}.spMode{min-height:54px}}
+
+/* troca de língua sem tela preta */
+html{background:#0b3d26 url(img-bg.webp) center 60%/cover}
+body.leaving #splash,body.leaving .app,body.leaving .rbtn,body.leaving .langBtn{opacity:0!important;transition:opacity .22s ease!important}
+html.arriving #splash,html.arriving .app,html.arriving .rbtn{opacity:0!important}
+html.arrived #splash,html.arrived .app,html.arrived .rbtn{transition:opacity .35s ease}
 </style>
 </head>
 <body>
@@ -1228,7 +1235,7 @@ function setLang(id){
   // lembra em que tela estava, pra voltar direto pra ela depois de trocar a língua
   const vis = ["titan", "map", "home"].find(x => $(x) && !$(x).classList.contains("hidden"));
   try{ sessionStorage.setItem("fp_resume", $("splash").classList.contains("hidden") ? (vis || "home") : "splash"); }catch(e){}
-  location.reload();
+  document.body.classList.add("leaving"); setTimeout(() => location.reload(), 230);
 }
 const langButtons = () => Object.entries(LANGS).map(([id, L]) => `<button data-l="${id}" class="${id === LANG_ID ? "on" : ""}">${L.flag} ${L.name}</button>`).join("");
 $("langRow").innerHTML = langButtons(); $("langPick").innerHTML = langButtons();
@@ -1284,6 +1291,7 @@ $("startBtn").onclick = () => {
 
 setTimeout(() => {
   let r = null; try{ r = sessionStorage.getItem("fp_resume"); sessionStorage.removeItem("fp_resume"); }catch(e){}
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.classList.add("arrived"); document.documentElement.classList.remove("arriving"); }));
   if (!r || r === "splash") return;
   $("splash").classList.add("hidden"); show(r);
   if (r === "titan") renderTitanMenu(); if (r === "map") renderMap();
