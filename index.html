@@ -2306,6 +2306,13 @@ function layoutHug(size){
     im.style.top = (wt + size / 2 - HUG.cy * s) + "px";
     im.style.transformOrigin = `${HUG.cx * s}px ${HUG.cy * s}px`;
   }
+  // o corpo do Papius termina na borda de baixo da imagem: ela tem que encostar no fim da tela,
+  // senão aparece o chão por baixo e parece que as pernas foram cortadas (iPhone tem a margem do gesto)
+  zone.style.marginBottom = "";
+  requestAnimationFrame(() => {
+    const gap = innerHeight - $("hugBack").getBoundingClientRect().bottom;
+    if (gap > -8) zone.style.marginBottom = (parseFloat(getComputedStyle(zone).marginBottom) - gap - 8) + "px";
+  });
 }
 // ângulo inicial das letras que fica mais longe das mãos (esquerda e topo)
 function bestStart(n){
